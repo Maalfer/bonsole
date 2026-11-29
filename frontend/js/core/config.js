@@ -5,7 +5,7 @@
 
 export const SITE = {
   name: 'Bonsole',
-  tagline: 'Bolsos artesanales con alma',
+  tagline: 'Bolsos tejidos a mano en series cortas',
   email: 'hola@bonsole.es',
 };
 

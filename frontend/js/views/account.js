@@ -121,9 +121,9 @@ export async function viewAccount(params = {}) {
         </div>
         <aside class="card">
           <h3>Accesos rápidos</h3>
-          <a class="btn btn-outline btn-block" href="#/pedidos" style="margin-bottom:.5rem">📦 Mis pedidos</a>
-          ${Auth.isStaff ? '<a class="btn btn-gold btn-block" href="#/admin" style="margin-bottom:.5rem">🛠 Panel de administración</a>' : ''}
-          <a class="btn btn-outline btn-block" href="#/tienda" style="margin-bottom:.5rem">👝 Seguir comprando</a>
+          <a class="btn btn-outline btn-block" href="#/pedidos" style="margin-bottom:.5rem">Mis pedidos</a>
+          ${Auth.isStaff ? '<a class="btn btn-gold btn-block" href="#/admin" style="margin-bottom:.5rem">Panel de administración</a>' : ''}
+          <a class="btn btn-outline btn-block" href="#/tienda" style="margin-bottom:.5rem">Seguir comprando</a>
           <button class="btn btn-ghost btn-block" id="logout">Cerrar sesión</button>
         </aside>
       </div>

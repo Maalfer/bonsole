@@ -11,7 +11,7 @@ import { clearCart } from '../services/cart.js';
 function cartPageHTML() {
   const cart = State.cart;
   if (!cart || !cart.items.length) {
-    return `<div class="container page"><div class="cart-empty"><p style="font-size:3rem;margin:0">🛍️</p><h2>Tu carrito está vacío</h2><p class="muted">Aún no has añadido ningún bolso.</p><a class="btn btn-gold" href="#/tienda">Ir a la tienda</a></div></div>`;
+    return `<div class="container page"><div class="cart-empty"><h2>Tu carrito está vacío</h2><p class="muted">Todavía no has elegido ninguna pieza.</p><a class="btn btn-gold" href="#/tienda">Ir a la tienda</a></div></div>`;
   }
 
   const lines = cart.items
@@ -33,7 +33,7 @@ function cartPageHTML() {
 
   const freeMsg =
     cart.subtotal >= FREE_SHIPPING
-      ? `<div class="free-ship-note">🎉 ¡Envío gratis incluido!</div>`
+      ? `<div class="free-ship-note">Envío gratis incluido</div>`
       : `<div class="free-ship-note" style="background:#fbf3e6;color:#8a6d1b">Añade ${money(FREE_SHIPPING - cart.subtotal)} más para conseguir envío gratis.</div>`;
 
   return `<div class="container page">

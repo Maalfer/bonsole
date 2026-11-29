@@ -12,7 +12,7 @@ export function renderDrawer() {
   if (!body) return;
 
   if (!cart || !cart.items.length) {
-    body.innerHTML = `<div class="cart-empty"><p style="font-size:2.4rem;margin:0">🛍️</p><h3>Tu carrito está vacío</h3><p class="muted">Descubre nuestros bolsos artesanales.</p><a class="btn btn-gold" href="#/tienda" data-close-drawer>Ver la tienda</a></div>`;
+    body.innerHTML = `<div class="cart-empty"><h3>Tu carrito está vacío</h3><p class="muted">Todavía no has elegido ninguna pieza.</p><a class="btn btn-gold" href="#/tienda" data-close-drawer>Ver la tienda</a></div>`;
     return;
   }
 
@@ -35,7 +35,7 @@ export function renderDrawer() {
 
   const freeMsg =
     cart.shipping === 0 && cart.subtotal > 0
-      ? `<div class="free-ship-note">🎉 ¡Envío gratis conseguido!</div>`
+      ? `<div class="free-ship-note">Envío gratis conseguido</div>`
       : cart.subtotal > 0
         ? `<div class="free-ship-note" style="background:#fbf3e6;color:#8a6d1b">Te faltan ${money(cart.free_shipping_threshold - cart.subtotal)} para el envío gratis.</div>`
         : '';

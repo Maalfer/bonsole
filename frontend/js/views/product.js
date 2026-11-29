@@ -34,7 +34,6 @@ export async function viewProduct(slug) {
         <div class="detail-info">
           <span class="product-cat">${esc(p.category)} · ${esc(p.material)}</span>
           <h1>${esc(p.name)}</h1>
-          <div class="stars">★★★★★ <span class="muted small">Valoraciones verificadas</span></div>
           <div class="detail-price">
             <span class="price">${money(p.price)}</span>
             ${p.compare_at_price > p.price ? `<span class="price-old">${money(p.compare_at_price)}</span><span class="price-off">Ahorras ${money(p.compare_at_price - p.price)}${off ? ` (-${off}%)` : ''}</span>` : ''}
@@ -44,18 +43,18 @@ export async function viewProduct(slug) {
           <ul class="spec-list">
             <li><span>Categoría</span><span>${esc(p.category)}</span></li>
             <li><span>Material</span><span>${esc(p.material || '—')}</span></li>
-            ${p.dimensions ? `<li><span>Medidas</span><span>${esc(p.dimensions)} px</span></li>` : ''}
-            <li><span>Referencia</span><span>BSL-${String(p.id).padStart(4, '0')}</span></li>
+            <li><span>Referencia</span><span>BSL–${String(p.id).padStart(4, '0')}</span></li>
           </ul>
           <div class="buy-row">
             <button class="btn btn-gold" id="add-detail" data-add="${p.id}" ${out ? 'disabled' : ''} style="flex:1;min-width:200px">${out ? 'Vendido' : 'Añadir al carrito'}</button>
           </div>
           ${!out ? '<a class="btn btn-outline btn-block" id="buy-now">Comprar ahora</a>' : ''}
-          <p class="ai-note">ℹ️ Las imágenes han sido creadas con IA. El tamaño real del producto puede diferir del que se aprecia en la imagen en comparación con otros objetos.</p>
           <div class="trust-row">
-            <span>🚚 Envío gratis +${money(FREE_SHIPPING)}</span>
-            <span>↩️ 14 días de devolución</span>
-            <span>🔒 Pago seguro</span>
+            <span>Envío gratis desde ${money(FREE_SHIPPING)}</span>
+            <span>·</span>
+            <span>14 días de devolución</span>
+            <span>·</span>
+            <span>Pago seguro</span>
           </div>
         </div>
       </div>

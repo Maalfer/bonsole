@@ -72,7 +72,7 @@ export async function viewCatalog(params) {
         </aside>
         <div>
           <div class="catalog-toolbar">
-            <button class="btn btn-outline btn-sm filter-toggle" id="filter-toggle">⚙ Filtros</button>
+            <button class="btn btn-outline btn-sm filter-toggle" id="filter-toggle">Filtros</button>
             <span class="muted small">Página ${data.page} de ${data.pages}</span>
             <div class="toolbar-controls">
               <label class="muted small">Ordenar</label>

@@ -26,7 +26,7 @@ export function productCard(p) {
       <div class="product-body">
         <span class="product-cat">${esc(p.category)}</span>
         <h3 class="product-name"><a href="#/producto/${esc(p.slug)}">${esc(p.name)}</a></h3>
-        <div class="stars">★★★★★ <span class="muted small">(${((p.id * 7 + 13) % 40) + 8})</span></div>
+        <span class="product-ref">BSL–${String(p.id).padStart(4, '0')}</span>
         <div class="price-row">
           <span class="price">${money(p.price)}</span>
           ${p.compare_at_price > p.price ? `<span class="price-old">${money(p.compare_at_price)}</span>` : ''}

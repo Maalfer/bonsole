@@ -115,7 +115,7 @@ export async function viewCheckout() {
           }
           // Modo manual: pedido registrado, mostramos confirmación.
           await loadCart();
-          toast(`Pedido ${res.order_number || '#' + res.order_id} confirmado 🎉`, 'ok');
+          toast(`Pedido ${res.order_number || '#' + res.order_id} confirmado`, 'ok');
           location.hash = '#/pedido/' + res.order_id;
         } catch (err) {
           // Si el carrito del servidor cambió (p. ej. se vació o caducó), resincroniza y avisa.

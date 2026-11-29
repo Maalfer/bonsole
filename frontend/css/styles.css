@@ -5,13 +5,13 @@
   --cream: #f5f0e7;
   --paper: #fcf9f4;
   --ink: #211b18;
-  --muted: #786e65;
+  --muted: #6e6459;
   --line: #ded4c6;
   --line-strong: #c7baa8;
   --brand: #7a302b;
   --brand-dark: #4c1e1b;
   --brand-soft: #f1e3de;
-  --gold: #a8792f;
+  --gold: #8a6527;
   --gold-soft: #e6d4b0;
   --olive: #59613f;
   --success: #356d4d;
@@ -670,6 +670,17 @@ input[type="file"].vh {
 
 /* El contenido principal nunca queda demasiado corto. */
 .app-main { min-height: 55vh; }
+
+/* Accesibilidad: foco visible y respeto por movimiento reducido. */
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* Botón dentro de un toast (actualización disponible). */
 .toast { align-items: center; }

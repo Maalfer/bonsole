@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Secretos y entorno local (IMPORTANTE: nunca subir .env real) ---
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+.config/
+*-credenciales*.txt
+*-credentials*.txt
+
+# --- Logs y temporales ---
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+
+# --- Artefactos generados en el servidor ---
+# Las imágenes de catálogo (jpg) sí se versionan; los PNG con sufijo
+# son recortes/subidas generadas desde el panel, no código fuente.
+/media/*.png
+/frontend/js/precache-manifest.js

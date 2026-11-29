@@ -1,0 +1,18 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+gunicorn>=22.0
+sqlalchemy>=2.0,<3.0
+PyMySQL>=1.1
+pydantic[email]>=2.7,<3.0
+python-multipart>=0.0.9
+bcrypt>=4.1
+PyJWT>=2.8
+# 2FA (TOTP) y generación del código QR de authenticación
+pyotp>=2.12,<3
+segno>=1.6,<2
+# Pasarela de pago (solo se usa si STRIPE_ENABLED=true). Se instala siempre para
+# que activar Stripe sea únicamente rellenar las claves en el .env.
+stripe>=10.0
+
+# Recorte de imagenes de producto (caja movil en el panel de administracion)
+pillow>=10,<12

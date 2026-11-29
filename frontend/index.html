@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Bonsole - Bolsos artesanales tejidos a mano. Diseños únicos, edición limitada." />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <!-- Versión del "app shell": el despliegue la reemplaza por una marca de tiempo.
+       Se usa para versionar CSS/JS y el service worker (evita cachés obsoletas). -->
+  <meta name="app-version" content="20261129093843" />
+  <title>Bonsole · Bolsos artesanales</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#7b2338" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#5c1728" media="(prefers-color-scheme: dark)" />
+
+  <!-- iOS (Safari) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bonsole" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <!-- Iconos -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+
+  <!-- Pantallas de inicio iOS -->
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="/icons/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=20261129093843" />
+</head>
+<body>
+  <div class="announce-bar">
+    <div class="announce-track" id="announce"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menú">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <a class="logo" href="#/" aria-label="Bonsole inicio">
+        <span class="logo-mark">B</span>
+        <span class="logo-text">BONSOLE</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#/" data-nav="">Inicio</a>
+        <a href="#/tienda" data-nav="tienda">Tienda</a>
+        <a href="#/tienda?cat=Totes" data-nav="cat">Totes</a>
+        <a href="#/tienda?cat=Solapa" data-nav="cat">Solapa</a>
+        <a href="#/tienda?cat=Redondos" data-nav="cat">Redondos</a>
+        <a href="#/tienda?mats=Ganchillo" data-nav="cat">Ganchillo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <a class="icon-btn" href="#/cuenta" id="account-btn" aria-label="Cuenta">
+          <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="account-label" id="account-label">Entrar</span>
+        </a>
+        <button class="icon-btn cart-btn" id="cart-btn" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 7h12l-1 12H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="cart-badge" id="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar" id="search-bar" hidden>
+      <div class="container search-inner">
+        <input type="search" id="search-input" placeholder="Busca tu bolso ideal… (nombre, material, color)" autocomplete="off" />
+        <button class="icon-btn" id="search-close" aria-label="Cerrar búsqueda">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-main">
+    <div class="container page-loading"><div class="spinner"></div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">BONSOLE</span>
+        <p>Bolsos tejidos a mano, diseños únicos y edición limitada. Cada pieza cuenta una historia.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="#/tienda">Todos los bolsos</a>
+        <a href="#/tienda?cat=Totes">Totes</a>
+        <a href="#/tienda?cat=Solapa">Solapa</a>
+        <a href="#/tienda?cat=Redondos">Redondos</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#/envios">Envíos y devoluciones</a>
+        <a href="#/contacto">Contacto</a>
+        <a href="#/cuenta">Mi cuenta</a>
+        <a href="#/pedidos">Mis pedidos</a>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p class="muted">Recibe novedades y ofertas exclusivas.</p>
+        <form class="newsletter" id="newsletter-form">
+          <input type="email" placeholder="tu@email.com" required aria-label="Tu email" />
+          <button type="submit">Unirme</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>© <span id="year"></span> Bonsole · Hecho a mano en España</span>
+      <span class="footer-pay">Visa · Mastercard · PayPal</span>
+      <span class="footer-note" style="flex-basis:100%;font-size:.75rem;opacity:.8">Imágenes creadas con IA. El tamaño real del producto puede diferir del mostrado.</span>
+    </div>
+  </footer>
+
+  <!-- Cajón del carrito -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" hidden aria-label="Carrito">
+    <header class="drawer-head">
+      <h3>Tu carrito</h3>
+      <button class="icon-btn" id="drawer-close" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="mobile-nav-panel">
+      <button class="icon-btn mobile-close" id="mobile-close" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a href="#/">Inicio</a>
+      <a href="#/tienda">Tienda</a>
+      <a href="#/tienda?cat=Totes">Totes</a>
+      <a href="#/tienda?cat=Solapa">Solapa</a>
+      <a href="#/tienda?cat=Redondos">Redondos</a>
+      <a href="#/tienda?mats=Ganchillo">Ganchillo</a>
+      <a href="#/cuenta">Mi cuenta</a>
+      <a href="#/pedidos">Mis pedidos</a>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+  <div class="modal-root" id="modal-root"></div>
+
+  <noscript>
+    <div class="container page"><div class="card">Bonsole necesita JavaScript activado para funcionar.</div></div>
+  </noscript>
+
+  <script type="module" src="/js/main.js?v=20261129093843"></script>
+</body>
+</html>

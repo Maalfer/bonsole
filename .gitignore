@@ -33,7 +33,7 @@ htmlcov/
 .DS_Store
 
 # --- Artefactos generados en el servidor ---
-# Las imágenes de catálogo (jpg) sí se versionan; los PNG con sufijo
-# son recortes/subidas generadas desde el panel, no código fuente.
-/media/*.png
+# Las imágenes del catálogo ya versionadas se conservan; cualquier fichero
+# nuevo en media/ (subidas y recortes del panel) se ignora por defecto.
+/media/*
 /frontend/js/precache-manifest.js

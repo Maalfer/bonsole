@@ -48,6 +48,10 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 RESET_TTL_MINUTES = 30
 
+# Para igualar el coste de bcrypt cuando el usuario no existe y no revelar
+# cuentas válidas por el tiempo de respuesta del login.
+_DUMMY_PASSWORD_HASH = "$2b$12$WcFAIFwbyLl0kXuCZq4ZUeyoFww8ChgwHcB/LBg4dULtg/mHFDdRu"
+
 
 def _clean_username(value: str) -> str:
     value = re.sub(r"[^a-zA-Z0-9_.-]", "", value).lower()
@@ -118,9 +122,9 @@ def register(payload: UserCreate, db: Session = Depends(get_db)) -> TokenOut:
 )
 def login(payload: UserLogin, db: Session = Depends(get_db)) -> TokenOut | LoginMfaOut:
     user = _find_user(db, payload.identifier.strip())
-    if user is None or not verify_password(payload.password, user.hashed_password):
-        raise HTTPException(status_code=401, detail="Credenciales incorrectas")
-    if not user.is_active:
+    stored_hash = user.hashed_password if user is not None else _DUMMY_PASSWORD_HASH
+    valid = verify_password(payload.password, stored_hash)
+    if user is None or not valid or not user.is_active:
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
 
     if user.two_factor_enabled:
@@ -334,20 +338,37 @@ def forgot_password(payload: ForgotPasswordIn, db: Session = Depends(get_db)) ->
     dependencies=[Depends(dynamic_rate_limit("reset_password"))],
 )
 def reset_password(payload: ResetPasswordIn, db: Session = Depends(get_db)) -> dict:
+    token_hash = _token_hash(payload.token.strip())
+    now = datetime.utcnow()
+    invalid = HTTPException(status_code=400, detail="El enlace no es válido o ha caducado")
     row = db.scalar(
         select(PasswordResetToken).where(
-            PasswordResetToken.token_hash == _token_hash(payload.token.strip()),
+            PasswordResetToken.token_hash == token_hash,
             PasswordResetToken.used_at.is_(None),
+            PasswordResetToken.expires_at >= now,
         )
     )
-    if row is None or row.expires_at < datetime.utcnow():
-        raise HTTPException(status_code=400, detail="El enlace no es válido o ha caducado")
+    if row is None:
+        raise invalid
+    # Consumir el token de forma atómica: Solo una petición puede marcarlo como
+    # usado. Sin esto, dos solicitudes concurrentes cambian la contraseña dos veces.
+    claimed = db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.id == row.id,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .values(used_at=now)
+    )
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise invalid
     user = db.get(User, row.user_id)
-    if user is None:
-        raise HTTPException(status_code=400, detail="El enlace no es válido")
+    if user is None or not user.is_active:
+        db.rollback()
+        raise invalid
 
     user.hashed_password = hash_password(payload.new_password)
-    row.used_at = datetime.utcnow()
     db.execute(
         update(PasswordResetToken)
         .where(

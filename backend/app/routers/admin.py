@@ -6,6 +6,7 @@ import io
 import re
 import secrets
 from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL.Image import DecompressionBombError
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -57,6 +58,16 @@ router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
+MAX_IMAGE_PIXELS = 20_000_000
+
+
+def _open_image(fp):
+    """Abre una imagen comprobando antes las dimensiones (bomba de descompresión)."""
+    img = Image.open(fp)
+    if img.width * img.height > MAX_IMAGE_PIXELS:
+        img.close()
+        raise HTTPException(status_code=413, detail="La imagen es demasiado grande")
+    return img
 
 
 @router.get("/stats", response_model=AdminStats)
@@ -74,7 +85,7 @@ def stats(db: Session = Depends(get_db), _: User = Depends(require_staff)) -> Ad
     revenue = (
         db.scalar(
             select(func.coalesce(func.sum(Order.total), 0.0)).where(
-                Order.status != "cancelado"
+                Order.payment_status == "pagado"
             )
         )
         or 0.0
@@ -129,6 +140,16 @@ def update_order_status(
         raise HTTPException(
             status_code=400, detail=f"Estado no valido. Usa: {', '.join(ORDER_STATUSES)}"
         )
+    if order.status in ("entregado", "cancelado"):
+        raise HTTPException(status_code=400, detail="Ese pedido ya está cerrado")
+    if payload.status == "cancelado" and order.payment_status != "pendiente":
+        raise HTTPException(
+            status_code=400, detail="No se puede cancelar un pedido cobrado. Gestiona el reembolso antes."
+        )
+    if payload.status == "pagado" and order.payment_status in ("fallido", "reembolsado"):
+        raise HTTPException(status_code=400, detail="Ese cobro no se puede confirmar")
+    if payload.status == "entregado" and order.payment_status != "pagado":
+        raise HTTPException(status_code=400, detail="El pedido todavía no está pagado")
     order.status = payload.status
     # Marcar el pedido como "pagado" en el panel equivale a confirmar el cobro:
     # dispara el marcado de las piezas como vendidas.
@@ -513,7 +534,7 @@ async def crop_upload_image(payload: dict, _: User = Depends(require_staff)) -> 
         raise HTTPException(status_code=400, detail="El recorte debe estar dentro de la imagen")
 
     try:
-        with Image.open(path) as img:
+        with _open_image(path) as img:
             img.load()
             # Los JPEG pueden tener orientation EXIF: se aplica antes de recortar.
             oriented = ImageOps.exif_transpose(img)
@@ -533,6 +554,8 @@ async def crop_upload_image(payload: dict, _: User = Depends(require_staff)) -> 
 
             name = f"{path.stem}-crop-{secrets.token_hex(4)}.png"
             cropped.save(MEDIA_DIR / name, optimize=True)
+    except DecompressionBombError:
+        raise HTTPException(status_code=413, detail="La imagen es demasiado grande") from None
     except UnidentifiedImageError:
         raise HTTPException(status_code=400, detail="El archivo no es una imagen valida") from None
     except OSError as exc:
@@ -568,7 +591,7 @@ async def upload_image(
         ".webp": "WEBP", ".gif": "GIF", ".avif": "AVIF",
     }
     try:
-        with Image.open(io.BytesIO(data)) as probe:
+        with _open_image(io.BytesIO(data)) as probe:
             image_format = (probe.format or "").upper()
             probe.verify()
         if image_format != expected[ext]:
@@ -578,7 +601,7 @@ async def upload_image(
         # GIF animado y AVIF se conservan: Pillow ya los ha verificado.
         clean = bytes(data)
         if ext in (".jpg", ".jpeg", ".png", ".webp"):
-            with Image.open(io.BytesIO(data)) as img:
+            with _open_image(io.BytesIO(data)) as img:
                 img.load()
                 img = ImageOps.exif_transpose(img)
                 if image_format == "JPEG" and img.mode not in ("RGB", "L"):
@@ -586,6 +609,8 @@ async def upload_image(
                 out = io.BytesIO()
                 img.save(out, format=image_format, optimize=True)
                 clean = out.getvalue()
+    except DecompressionBombError:
+        raise HTTPException(status_code=413, detail="La imagen es demasiado grande") from None
     except (UnidentifiedImageError, OSError, ValueError):
         raise HTTPException(status_code=400, detail="El archivo no es una imagen válida") from None
 

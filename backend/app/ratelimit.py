@@ -56,19 +56,29 @@ class RateLimiter:
 
 
 def client_ip(request: Request) -> str:
-    """IP real del visitante, según la cabecera que fija nginx."""
-    real_ip = request.headers.get("x-real-ip", "").strip()
-    if real_ip:
-        try:
-            return str(ipaddress.ip_address(real_ip))
-        except ValueError:
-            pass  # cabecera manipulada: se ignora
-    return request.client.host if request.client else "desconocido"
+    """IP real del visitante. Solo se fía de X-Real-IP si viene de nginx local."""
+    peer = request.client.host if request.client else ""
+    try:
+        trusted_proxy = ipaddress.ip_address(peer).is_loopback
+    except ValueError:
+        trusted_proxy = False
+    if trusted_proxy:
+        real_ip = request.headers.get("x-real-ip", "").strip()
+        if real_ip:
+            try:
+                return str(ipaddress.ip_address(real_ip))
+            except ValueError:
+                pass  # cabecera manipulada: se ignora
+    return peer or "desconocido"
+
+
+_STATIC_LIMITERS: dict[tuple[str, int, int], RateLimiter] = {}
 
 
 def rate_limit(scope: str, times: int, seconds: int):
     """Dependencia de FastAPI: limita por IP y `scope` con valores fijos."""
-    limiter = RateLimiter(times, seconds)
+    key = (scope, times, seconds)
+    limiter = _STATIC_LIMITERS.setdefault(key, RateLimiter(times, seconds))
 
     def dependency(request: Request) -> None:
         if not limiter.allow(f"{scope}:{client_ip(request)}"):

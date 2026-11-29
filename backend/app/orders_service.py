@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from fastapi import HTTPException
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from .models import generate_order_number, Order, OrderItem, Product, User
@@ -22,6 +23,11 @@ def create_order_from_cart(db: Session, user: User, payload: OrderCreate) -> Ord
         raise HTTPException(status_code=400, detail="El carrito esta vacio")
 
     for item in items:
+        if not item.product.is_active:
+            raise HTTPException(
+                status_code=400,
+                detail=f"{item.product.name} ya no está disponible. Elimínalo del carrito.",
+            )
         if item.product.is_sold:
             raise HTTPException(
                 status_code=400,
@@ -79,17 +85,30 @@ def mark_order_paid(
 ) -> Order:
     """Marca el pedido como pagado (idempotente) y marca sus piezas como vendidas."""
     if order.payment_status != "pagado":
+        # Cada bolso es una pieza única. La adquisición se hace con una UPDATE
+        # condicional: solo quien consigue cambiar is_sold de 0 a 1 se queda con
+        # la pieza. Así dos pedidos pagados a la vez no pueden vender el mismo
+        # producto dos veces.
+        for item in order.items:
+            if not item.product_id:
+                continue
+            result = db.execute(
+                update(Product)
+                .where(Product.id == item.product_id, Product.is_sold.is_(False))
+                .values(is_sold=True)
+            )
+            if result.rowcount != 1:
+                db.rollback()
+                raise HTTPException(
+                    status_code=409,
+                    detail="Una de las piezas ya está vendida. Revisa el pedido.",
+                )
+
         order.payment_status = "pagado"
         order.paid_at = datetime.utcnow()
         # Si seguía "pendiente" logísticamente, pasa a "pagado".
         if order.status == "pendiente":
             order.status = "pagado"
-        # Cada bolso es único: al confirmarse el cobro deja de estar disponible.
-        for item in order.items:
-            if item.product_id:
-                product = db.get(Product, item.product_id)
-                if product is not None:
-                    product.is_sold = True
     order.payment_provider = provider or order.payment_provider
     if reference:
         order.payment_reference = reference

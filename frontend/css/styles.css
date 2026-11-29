@@ -96,13 +96,6 @@ hr { border: none; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 }
 .icon-btn:hover { background: rgba(0,0,0,.05); }
 
-/* ---------- Barra de anuncios ---------- */
-.announce-bar {
-  background: var(--ink); color: #f6ede3; font-size: .8rem; letter-spacing: .06em;
-  text-transform: uppercase; padding: .5rem 0; text-align: center; overflow: hidden;
-}
-#announce { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 1rem; }
-
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 60; background: rgba(250, 246, 241, .92);
@@ -398,15 +391,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 
 /* ---------- Footer ---------- */
 .site-footer { background: #1d1716; color: #e9ded2; margin-top: 3rem; padding: 3rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
 .site-footer .logo-text { color: #fff; display: block; margin-bottom: .7rem; }
 .site-footer h4 { font-family: var(--sans); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-soft); }
 .site-footer a { display: block; color: #cbbfb2; padding: .2rem 0; font-size: .9rem; }
 .site-footer a:hover { color: #fff; }
 .site-footer p { color: #a99d90; font-size: .9rem; }
-.newsletter { display: flex; gap: .5rem; margin-top: .8rem; }
-.newsletter input { flex: 1; padding: .6rem .8rem; border-radius: 999px; border: 1px solid #3a3230; background: #241d1c; color: #fff; }
-.newsletter button { border: none; background: var(--gold); color: #1f1710; padding: .6rem 1rem; border-radius: 999px; font-weight: 600; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #332b29; margin-top: 2rem; padding-top: 1.2rem; font-size: .82rem; color: #948880; }
 
 /* ---------- Nav móvil ---------- */
@@ -556,6 +546,7 @@ input[type="file"].vh {
   .focal-preview { max-width: 280px; }
   .chart-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .container { width: min(100% - 1.6rem, var(--container)); }
@@ -576,7 +567,7 @@ input[type="file"].vh {
 
 /* Evita el zoom automático de iOS en campos de formulario (<16px). */
 @media (max-width: 640px) {
-  .input, .select, textarea.input, .search-inner input, .newsletter input, .range-row input { font-size: 16px; }
+  .input, .select, textarea.input, .search-inner input, .range-row input { font-size: 16px; }
 }
 
 /* El contenido principal nunca queda demasiado corto. */

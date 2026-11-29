@@ -1,21 +1,16 @@
 /* ==========================================================================
    Bonsole · "Shell" de la aplicación
-   Enlaza los elementos estáticos de index.html: anuncios, menú móvil,
-   buscador, newsletter, año del footer y atajos de teclado.
+   Enlaza los elementos estáticos de index.html: menú móvil, buscador,
+   año del footer y atajos de teclado.
    ========================================================================== */
 import { $ } from './dom.js';
 import { debounce } from './format.js';
-import { toast } from './toast.js';
 import { closeModal } from './modal.js';
 import { closeDrawer } from './drawer.js';
-import { ANNOUNCE } from './config.js';
 
 export function initShell() {
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
-
-  const announce = $('#announce');
-  if (announce) announce.textContent = ANNOUNCE;
 
   const mobileNav = $('#mobile-nav');
   $('#menu-btn')?.addEventListener('click', () => { if (mobileNav) mobileNav.hidden = false; });
@@ -40,13 +35,6 @@ export function initShell() {
       location.hash = q ? '#/tienda?q=' + encodeURIComponent(q) : '#/tienda';
     }, 450)
   );
-
-  // Newsletter
-  $('#newsletter-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    toast('¡Gracias! Te has suscrito a la newsletter', 'ok');
-    e.target.reset();
-  });
 
   // Escape cierra overlay/menú
   document.addEventListener('keydown', (e) => {

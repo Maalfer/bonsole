@@ -14,9 +14,6 @@ export const FREE_SHIPPING = 79;
 /** Coste de envío estándar (€). */
 export const SHIPPING_FLAT = 4.95;
 
-export const ANNOUNCE =
-  '✦ Envío gratis en pedidos superiores a 79 € · Hecho a mano en España ✦';
-
 /** Estados válidos de un pedido (espejo de `models.ORDER_STATUSES`). */
 export const ORDER_STATUSES = ['pendiente', 'pagado', 'enviado', 'entregado', 'cancelado'];
 

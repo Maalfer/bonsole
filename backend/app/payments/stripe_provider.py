@@ -27,6 +27,7 @@ logger = logging.getLogger("bonsole.payments.stripe")
 
 _PAID_EVENTS = {"checkout.session.completed", "checkout.session.async_payment_succeeded"}
 _FAILED_EVENTS = {"checkout.session.async_payment_failed", "checkout.session.expired"}
+_PAID_SESSION_STATUS = {"paid", "no_payment_required"}
 
 
 def _to_cents(amount: float) -> int:
@@ -154,11 +155,26 @@ class StripeProvider:
         etype = event.get("type", "")
         event_id = str(event.get("id") or "")
         order_id = _order_id_from(obj)
-        reference = obj.get("id") or obj.get("payment_intent")
+        # Solo la Checkout Session es una referencia válida para
+        # fetch_payment_status(). En los eventos asíncronos el objeto es un
+        # PaymentIntent (pi_...): no debe sobrescribir la referencia guardada.
+        reference = (
+            str(obj["id"])
+            if obj.get("object") == "checkout.session" and obj.get("id")
+            else None
+        )
         if etype in _PAID_EVENTS:
+            # checkout.session.completed se dispara también con métodos de pago
+            # asíncronos antes de que el cobro se confirme. Solo se marca como
+            # pagado si Stripe dice que el dinero se ha recibido; si no, se espera
+            # al evento checkout.session.async_payment_succeeded.
+            paid = (
+                etype == "checkout.session.async_payment_succeeded"
+                or obj.get("payment_status") in _PAID_SESSION_STATUS
+            )
             return WebhookResult(
-                handled=True, event_type=etype, order_id=order_id, paid=True,
-                reference=str(reference) if reference else None, event_id=event_id,
+                handled=True, event_type=etype, order_id=order_id, paid=paid,
+                reference=reference, event_id=event_id,
             )
         if etype in _FAILED_EVENTS:
             return WebhookResult(

@@ -9,7 +9,7 @@
 /* eslint-disable no-restricted-globals */
 const VERSION = '20261129093843';
 const SHELL_CACHE = 'bonsole-shell-' + VERSION;
-const IMG_CACHE = 'bonsole-img';
+const IMG_CACHE = 'bonsole-img-' + VERSION;
 const KEEP = [SHELL_CACHE, IMG_CACHE];
 
 // Listado de precarga generado en el despliegue (tools/gen_precache.py).
@@ -89,6 +89,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirstImage(request));
     return;
   }
+  // JS/CSS sin query string (imports internos): red primero para no mezclar
+  // módulos de versiones distintas tras un despliegue.
+  if (/\.(js|css)$/i.test(url.pathname)) {
+    event.respondWith(networkFirstStatic(request));
+    return;
+  }
   event.respondWith(staleWhileRevalidate(request));
 });
 
@@ -124,7 +130,19 @@ async function cacheFirstImage(request) {
   }
 }
 
-/** JS/CSS/HTML estáticos: sirve de caché y actualiza en segundo plano. */
+/** JS/CSS: red primero, caché solo si no hay conexión. */
+async function networkFirstStatic(request) {
+  const cache = await caches.open(SHELL_CACHE);
+  try {
+    const fresh = await fetch(request);
+    if (fresh && fresh.ok) cache.put(request, fresh.clone());
+    return fresh;
+  } catch {
+    return (await cache.match(request)) || Response.error();
+  }
+}
+
+/** HTML/manifiesto y otros estáticos: sirve de caché y actualiza en segundo plano. */
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request);

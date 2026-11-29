@@ -90,7 +90,7 @@ async def headers_middleware(request, call_next):
     # Defensa en profundidad: nginx también envía estas cabeceras, pero la app
     # las añade por si algún despliegue sirve el backend directamente.
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
     response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")

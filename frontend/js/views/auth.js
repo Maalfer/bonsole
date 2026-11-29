@@ -11,14 +11,17 @@ import { syncLocalCart } from '../services/cart.js';
 
 function authAside() {
   return `<div class="auth-aside">
-    <h2>Bienvenida a Bonsole</h2>
-    <p>Crea tu cuenta y disfruta de una experiencia pensada para ti.</p>
-    <ul>
-      <li>Guarda tu carrito y tus favoritos</li>
-      <li>Sigue el estado de tus pedidos</li>
-      <li>Envío gratis desde ${money(FREE_SHIPPING)}</li>
-      <li>Ofertas exclusivas para clientas</li>
-    </ul>
+    <span class="auth-seal">BSL</span>
+    <div>
+      <h2>Tu cuenta, sin adornos</h2>
+      <p>Tus pedidos, tu carrito y tus datos de envío en un mismo sitio.</p>
+      <ul>
+        <li>Carrito guardado entre visitas</li>
+        <li>Estado de tus pedidos</li>
+        <li>Envío gratis desde ${money(FREE_SHIPPING)}</li>
+      </ul>
+    </div>
+    <span class="auth-footnote">Series cortas · Desde España</span>
   </div>`;
 }
 
@@ -29,7 +32,7 @@ async function finishLogin(res) {
   bus.emit(EVENTS.AUTH_CHANGED);
   // Redirige antes de sincronizar para no pisar una navegación posterior.
   location.hash = res.user.role === 'admin' ? '#/admin' : '#/';
-  toast(`¡Hola, ${res.user.full_name || res.user.username}!`, 'ok');
+  toast(`Hola, ${res.user.full_name || res.user.username}`, 'ok');
   await syncLocalCart();
 }
 
@@ -67,15 +70,15 @@ export function viewLogin() {
       ${authAside()}
       <div class="auth-form">
         <div id="login-form-box">
-          <h2>Iniciar sesión</h2>
-          <p class="muted">¿Aún no tienes cuenta? <a class="link" href="#/registro">Regístrate</a></p>
+          <h2>Entrar en tu cuenta</h2>
+          <p class="muted">¿Es tu primera vez? <a class="link" href="#/registro">Crea una cuenta</a></p>
           <div id="login-error"></div>
           <form id="login-form">
             <div class="field"><label>Email o usuario</label><input class="input" name="identifier" required autocomplete="username" placeholder="tu@email.com"></div>
             <div class="field"><label>Contraseña</label><input class="input" name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></div>
             <button class="btn btn-block" type="submit">Entrar</button>
           </form>
-          <p class="small muted" style="margin-top:1rem"><a class="link" href="#/olvide-password">Olvidé mi contraseña</a></p>
+          <p class="small muted" style="margin-top:1rem"><a class="link" href="#/olvide-password">¿No recuerdas la contraseña?</a></p>
         </div>
       </div>
     </div></div>`,
@@ -107,14 +110,14 @@ export function viewForgotPassword() {
     `<div class="container"><div class="auth-wrap">
       ${authAside()}
       <div class="auth-form">
-        <h2>Recuperar contraseña</h2>
-        <p class="muted">Te enviaremos un enlace de un solo uso a tu email para crear una contraseña nueva.</p>
+        <h2>Recuperar el acceso</h2>
+        <p class="muted">Te enviamos un enlace de un solo uso para elegir una contraseña nueva.</p>
         <div id="forgot-msg"></div>
         <form id="forgot-form">
           <div class="field"><label>Email</label><input class="input" name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></div>
           <button class="btn btn-block" type="submit">Enviar enlace</button>
         </form>
-        <p class="small muted" style="margin-top:1rem"><a class="link" href="#/login">← Volver a iniciar sesión</a></p>
+        <p class="small muted" style="margin-top:1rem"><a class="link" href="#/login">← Volver al acceso</a></p>
       </div>
     </div></div>`,
     () => {
@@ -143,8 +146,8 @@ export function viewResetPassword(params) {
     `<div class="container"><div class="auth-wrap">
       ${authAside()}
       <div class="auth-form">
-        <h2>Nueva contraseña</h2>
-        <p class="muted">Elige una contraseña nueva para tu cuenta Bonsole.</p>
+        <h2>Elige una contraseña nueva</h2>
+        <p class="muted">Al guardarla, podrás entrar de nuevo con ella.</p>
         <div id="reset-msg"></div>
         ${token ? `<form id="reset-form">
           <div class="field"><label>Nueva contraseña</label><input class="input" name="new_password" type="password" minlength="6" required autocomplete="new-password" placeholder="Mínimo 6 caracteres"></div>
@@ -183,8 +186,8 @@ export function viewRegister() {
     `<div class="container"><div class="auth-wrap">
       ${authAside()}
       <div class="auth-form">
-        <h2>Crear cuenta</h2>
-        <p class="muted">¿Ya eres de la casa? <a class="link" href="#/login">Inicia sesión</a></p>
+        <h2>Abrir tu cuenta</h2>
+        <p class="muted">¿Ya tienes cuenta? <a class="link" href="#/login">Entra aquí</a></p>
         <div id="reg-error"></div>
         <form id="reg-form">
           <div class="field"><label>Nombre completo</label><input class="input" name="full_name" required placeholder="Ana García" autocomplete="name"></div>
@@ -193,9 +196,9 @@ export function viewRegister() {
             <div class="field"><label>Email</label><input class="input" name="email" type="email" required placeholder="tu@email.com" autocomplete="email"></div>
           </div>
           <div class="field"><label>Contraseña</label><input class="input" name="password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></div>
-          <label class="filter-opt"><input type="checkbox" name="setup_mfa"> Activar verificación en dos pasos (recomendado, opcional)</label>
-          <div class="hint">Protege tu cuenta con una app de autenticación (Google Authenticator u otra). Podrás configurarla justo después y cambiar de opinión cuando quieras desde Mi cuenta.</div>
-          <button class="btn btn-block" type="submit" style="margin-top:1rem">Crear mi cuenta</button>
+          <label class="filter-opt"><input type="checkbox" name="setup_mfa"> Activar verificación en dos pasos</label>
+          <div class="hint">Usa una app de autenticación. Podrás configurarla ahora y cambiarla después desde Mi cuenta.</div>
+          <button class="btn btn-block" type="submit" style="margin-top:1rem">Crear cuenta</button>
         </form>
       </div>
     </div></div>`,
@@ -217,7 +220,7 @@ export function viewRegister() {
           Auth.user = res.user;
           bus.emit(EVENTS.AUTH_CHANGED);
           location.hash = setupMfa ? '#/cuenta?2fa=setup' : '#/';
-          toast(setupMfa ? '¡Cuenta creada! Configura la verificación en dos pasos' : '¡Cuenta creada! Bienvenida a Bonsole', 'ok');
+          toast(setupMfa ? 'Cuenta creada. Configura la verificación en dos pasos' : 'Cuenta creada. Bienvenida a Bonsole', 'ok');
           await syncLocalCart();
         } catch (err) {
           $('#reg-error').innerHTML = `<div class="form-error">${esc(err.message)}</div>`;

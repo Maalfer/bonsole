@@ -33,8 +33,8 @@ function mfaCard(enabled, autoSetup) {
     </div>`;
   }
   return `<div class="card" id="mfa-card">
-    <h3>Verificación en dos pasos <span class="muted small">(recomendado)</span></h3>
-    <p class="muted">Añade una capa de seguridad con Google Authenticator u otra app TOTP. Es opcional, pero te lo recomendamos.</p>
+    <h3>Verificación en dos pasos</h3>
+    <p class="muted">Protege la cuenta con una app de autenticación. Es opcional.</p>
     <div id="mfa-setup-box"></div>
     <div id="mfa-msg"></div>
     ${autoSetup ? '' : '<button class="btn btn-outline" id="mfa-start">Activar verificación en dos pasos</button>'}
@@ -120,11 +120,11 @@ export async function viewAccount(params = {}) {
           ${mfaCard(enabled, autoSetup)}
         </div>
         <aside class="card">
-          <h3>Accesos rápidos</h3>
-          <a class="btn btn-outline btn-block" href="#/pedidos" style="margin-bottom:.5rem">Mis pedidos</a>
-          ${Auth.isStaff ? '<a class="btn btn-gold btn-block" href="#/admin" style="margin-bottom:.5rem">Panel de administración</a>' : ''}
-          <a class="btn btn-outline btn-block" href="#/tienda" style="margin-bottom:.5rem">Seguir comprando</a>
-          <button class="btn btn-ghost btn-block" id="logout">Cerrar sesión</button>
+          <h3>Tu cuenta</h3>
+          <a class="quick-link" href="#/pedidos"><span>Mis pedidos</span><span>→</span></a>
+          ${Auth.isStaff ? '<a class="quick-link" href="#/admin"><span>Panel de administración</span><span>→</span></a>' : ''}
+          <a class="quick-link" href="#/tienda"><span>Seguir comprando</span><span>→</span></a>
+          <button class="quick-link logout" id="logout"><span>Cerrar sesión</span><span>→</span></button>
         </aside>
       </div>
     </div>`,

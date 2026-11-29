@@ -28,9 +28,9 @@ async function getPayConfig() {
 /** Texto del método de pago para mostrar al cliente. */
 function paymentHint(cfg) {
   if (cfg && cfg.online) {
-    return `Pago seguro con tarjeta (${cfg.mode === 'test' ? 'modo prueba' : 'Stripe'}).`;
+    return `Pago con tarjeta a través de Stripe${cfg.mode === 'test' ? ' (modo prueba)' : ''}.`;
   }
-  return 'Pago contra reembolso o transferencia bancaria. Te confirmaremos el pedido por email.';
+  return 'Pago contra reembolso o transferencia. Te confirmamos el pedido por email.';
 }
 
 export function renderCheckoutSummary() {

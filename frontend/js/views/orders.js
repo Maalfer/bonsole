@@ -42,7 +42,7 @@ export async function viewOrders() {
         ${o.items.map((it) => `<div class="mini-line"><img src="${esc(it.image)}" alt=""${imgPos(it)}><div><div class="small">${esc(it.name)}</div><div class="muted small">x${it.quantity} · ${money(it.price)}</div></div><div class="small">${money(it.price * it.quantity)}</div></div>`).join('')}
         <div class="summary-line total"><span>Total</span><span>${money(o.total)}</span></div>
         <div class="muted small">Envío a: ${esc(o.full_name)}, ${esc(o.address)}, ${esc(o.city)} (${esc(o.postal_code)})</div>
-        <div style="margin-top:.6rem"><a class="btn btn-ghost small" href="#/pedido/${o.id}">Ver detalle</a></div>
+        <div style="margin-top:.6rem"><a class="link" href="#/pedido/${o.id}">Ver detalle →</a></div>
       </div>`
       )
       .join('')}

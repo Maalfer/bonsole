@@ -7,7 +7,7 @@
    se generan en el despliegue: cualquier cambio invalida la caché anterior.
    ========================================================================== */
 /* eslint-disable no-restricted-globals */
-const VERSION = '20261129093843';
+const VERSION = '20261129111649';
 const SHELL_CACHE = 'bonsole-shell-' + VERSION;
 const IMG_CACHE = 'bonsole-img-' + VERSION;
 const KEEP = [SHELL_CACHE, IMG_CACHE];

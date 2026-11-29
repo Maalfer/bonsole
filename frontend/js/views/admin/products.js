@@ -21,8 +21,8 @@ export async function viewAdminProducts() {
         ${adminNav('productos')}
         <div>
           <div class="toolbar">
-            <h1 class="page-title" style="margin:0">Productos <span class="muted small">(${data.total})</span></h1>
-            <button class="btn" id="new-product">+ Nuevo producto</button>
+            <h1 class="page-title">Productos <span class="muted small">(${data.total})</span></h1>
+            <button class="btn" id="new-product">Nueva pieza</button>
           </div>
           <div class="table-wrap">
             <table class="data">
@@ -254,7 +254,7 @@ function openProductModal(p) {
   const editing = !!p;
   const v = (k, d = '') => (p && p[k] != null ? p[k] : d);
   const html = `
-    <div class="modal-head"><h3>${editing ? 'Editar producto' : 'Nuevo producto'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="modal-head"><h3>${editing ? 'Editar pieza' : 'Nueva pieza'}</h3><button class="icon-btn" data-close>×</button></div>
     <div class="modal-body">
       <div id="pm-error"></div>
       <form id="pm-form">
@@ -302,7 +302,7 @@ function openProductModal(p) {
               <label for="pm-crop-zoom">Zoom del recorte <span class="hint-val" id="pm-crop-zoom-val">20%</span></label>
               <input type="range" id="pm-crop-zoom" min="0" max="80" value="20">
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="pm-crop-apply">✂ Aplicar recorte</button>
+            <button type="button" class="btn btn-outline btn-sm" id="pm-crop-apply">Aplicar recorte</button>
           </div>
           <p class="hint" id="pm-crop-msg">Arrastra la caja sobre la zona del bolso y ajusta el zoom. El recorte se aplica a la imagen antes de guardar el producto.</p>
           <input type="hidden" name="image_position" id="pm-position" value="50% 50%">

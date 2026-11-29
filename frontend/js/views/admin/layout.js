@@ -7,18 +7,26 @@ import { toast } from '../../core/toast.js';
 /** Navegación lateral del panel (los usuarios solo para administradores). */
 export function adminNav(active) {
   const items = [
-    ['#/admin', 'dashboard', '📊', 'Resumen'],
-    ['#/admin/productos', 'productos', '👝', 'Productos'],
-    ['#/admin/pedidos', 'pedidos', '📦', 'Pedidos'],
+    ['#/admin', 'dashboard', '01', 'Resumen'],
+    ['#/admin/productos', 'productos', '02', 'Productos'],
+    ['#/admin/pedidos', 'pedidos', '03', 'Pedidos'],
   ];
   if (Auth.canManageUsers) {
-    items.push(['#/admin/usuarios', 'usuarios', '👤', 'Usuarios']);
-    items.push(['#/admin/parametros', 'parametros', '⚙️', 'Parámetros']);
-    items.push(['#/admin/api', 'api', '🔌', 'API y documentación']);
+    items.push(['#/admin/usuarios', 'usuarios', '04', 'Usuarios']);
+    items.push(['#/admin/parametros', 'parametros', '05', 'Parámetros']);
+    items.push(['#/admin/api', 'api', '06', 'API y documentación']);
   }
-  return `<nav class="admin-nav">${items
-    .map(([href, key, ico, label]) => `<a href="${href}" class="${active === key ? 'active' : ''}">${ico} ${label}</a>`)
-    .join('')}<a href="#/">🏬 Ver tienda</a><a href="#/cuenta">⚙️ Mi cuenta</a><button type="button" class="admin-logout" data-logout>🚪 Cerrar sesión</button></nav>`;
+  return `<nav class="admin-nav">
+    <div class="admin-nav-title">Taller · Bonsole</div>
+    ${items
+      .map(([href, key, num, label]) => `<a href="${href}" class="${active === key ? 'active' : ''}"><span class="nav-num">${num}</span>${label}</a>`)
+      .join('')}
+    <div class="admin-nav-foot">
+      <a href="#/">Ver tienda →</a>
+      <a href="#/cuenta">Mi cuenta →</a>
+      <button type="button" class="admin-logout" data-logout>Cerrar sesión</button>
+    </div>
+  </nav>`;
 }
 
 /** Comprueba sesión y permisos de personal (admin o vendedor). */

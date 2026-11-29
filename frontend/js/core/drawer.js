@@ -37,19 +37,21 @@ export function renderDrawer() {
     cart.shipping === 0 && cart.subtotal > 0
       ? `<div class="free-ship-note">Envío gratis conseguido</div>`
       : cart.subtotal > 0
-        ? `<div class="free-ship-note" style="background:#fbf3e6;color:#8a6d1b">Te faltan ${money(cart.free_shipping_threshold - cart.subtotal)} para el envío gratis.</div>`
+        ? `<div class="free-ship-note pending">Te faltan ${money(cart.free_shipping_threshold - cart.subtotal)} para el envío gratis.</div>`
         : '';
 
   body.innerHTML = `${lines}
-    <div class="drawer-foot" style="margin:1.2rem -1.4rem -1.2rem">
+    <div class="drawer-foot">
       ${freeMsg}
       <div class="totals">
         <div class="row"><span>Subtotal</span><span>${money(cart.subtotal)}</span></div>
         <div class="row"><span>Envío</span><span>${cart.shipping === 0 ? 'Gratis' : money(cart.shipping)}</span></div>
         <div class="row total"><span>Total</span><span>${money(cart.total)}</span></div>
       </div>
-      <a class="btn btn-block" href="#/checkout" data-close-drawer>Finalizar compra</a>
-      <a class="btn btn-outline btn-block" href="#/carrito" data-close-drawer style="margin-top:.5rem">Ver carrito</a>
+      <div class="drawer-actions">
+        <a class="btn btn-block" href="#/checkout" data-close-drawer>Finalizar compra</a>
+        <a class="btn btn-outline btn-block" href="#/carrito" data-close-drawer>Ver carrito</a>
+      </div>
     </div>`;
 }
 

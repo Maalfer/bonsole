@@ -2,7 +2,7 @@
    Bonsole · Vista: Carrito
    ========================================================================== */
 import { $, mount } from '../core/dom.js';
-import { esc, posCss, money } from '../core/format.js';
+import { esc, imgPos, money } from '../core/format.js';
 import { State } from '../core/state.js';
 import { FREE_SHIPPING, EVENTS } from '../core/config.js';
 import { bus } from '../core/bus.js';
@@ -17,14 +17,14 @@ function cartPageHTML() {
   const lines = cart.items
     .map(
       (i) => `
-      <div class="mini-line" style="grid-template-columns:72px 1fr auto">
-        <img src="${esc(i.product.image)}" alt="${esc(i.product.name)}" style="width:72px;height:88px;object-fit:cover;${posCss(i.product)}">
+      <div class="cart-page-line">
+        <img src="${esc(i.product.image)}" alt="${esc(i.product.name)}"${imgPos(i.product)}>
         <div>
-          <div style="font-family:var(--serif);font-size:1.05rem"><a href="#/producto/${esc(i.product.slug)}">${esc(i.product.name)}</a></div>
+          <div class="cl-name"><a href="#/producto/${esc(i.product.slug)}">${esc(i.product.name)}</a></div>
           <div class="muted small">${money(i.product.price)} · ${esc(i.product.category)}</div>
         </div>
         <div style="text-align:right">
-          <div class="price">${money(i.product.price * i.quantity)}</div>
+          <div class="cl-price">${money(i.product.price * i.quantity)}</div>
           <button class="cl-remove" data-remove="${i.id}">Quitar</button>
         </div>
       </div>`
@@ -34,13 +34,17 @@ function cartPageHTML() {
   const freeMsg =
     cart.subtotal >= FREE_SHIPPING
       ? `<div class="free-ship-note">Envío gratis incluido</div>`
-      : `<div class="free-ship-note" style="background:#fbf3e6;color:#8a6d1b">Añade ${money(FREE_SHIPPING - cart.subtotal)} más para conseguir envío gratis.</div>`;
+      : `<div class="free-ship-note pending">Añade ${money(FREE_SHIPPING - cart.subtotal)} más para envío gratis.</div>`;
 
   return `<div class="container page">
     <h1 class="page-title">Tu carrito</h1>
     <div class="checkout-layout">
-      <div class="card">${lines}<button class="btn btn-ghost btn-sm" id="clear-cart" style="margin-top:1rem">Vaciar carrito</button></div>
-      <aside class="card">
+      <div class="card">
+        <h3>Piezas elegidas</h3>
+        ${lines}
+        <button class="link-btn" id="clear-cart">Vaciar carrito</button>
+      </div>
+      <aside class="card" id="checkout-summary">
         ${freeMsg}
         <h3>Resumen</h3>
         <div class="summary-line"><span>Subtotal</span><span>${money(cart.subtotal)}</span></div>

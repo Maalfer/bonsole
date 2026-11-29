@@ -21,14 +21,14 @@ export async function viewAdminHome() {
       <div>
         <h1 class="page-title">Panel de administración</h1>
         <div class="stat-grid">
-          <div class="stat-card"><div class="ico">💶</div><div class="val">${money(s.revenue)}</div><div class="lbl">Ingresos</div></div>
-          <div class="stat-card"><div class="ico">📦</div><div class="val">${s.orders}</div><div class="lbl">Pedidos</div></div>
-          <div class="stat-card"><div class="ico">👝</div><div class="val">${s.active_products}/${s.products}</div><div class="lbl">Productos activos</div></div>
-          <div class="stat-card"><div class="ico">✅</div><div class="val">${s.sold_products}</div><div class="lbl">Piezas vendidas</div></div>
-          <div class="stat-card"><div class="ico">👥</div><div class="val">${s.customers}</div><div class="lbl">Clientes</div></div>
-          ${s.sellers ? `<div class="stat-card"><div class="ico">🏷️</div><div class="val">${s.sellers}</div><div class="lbl">Vendedores</div></div>` : ''}
+          <div class="stat-card"><div class="ico">01</div><div class="val">${money(s.revenue)}</div><div class="lbl">Ingresos</div></div>
+          <div class="stat-card"><div class="ico">02</div><div class="val">${s.orders}</div><div class="lbl">Pedidos</div></div>
+          <div class="stat-card"><div class="ico">03</div><div class="val">${s.active_products}/${s.products}</div><div class="lbl">Productos activos</div></div>
+          <div class="stat-card"><div class="ico">04</div><div class="val">${s.sold_products}</div><div class="lbl">Piezas vendidas</div></div>
+          <div class="stat-card"><div class="ico">05</div><div class="val">${s.customers}</div><div class="lbl">Clientes</div></div>
+          ${s.sellers ? `<div class="stat-card"><div class="ico">06</div><div class="val">${s.sellers}</div><div class="lbl">Vendedores</div></div>` : ''}
         </div>
-        <div class="toolbar"><h3 style="margin:0">Últimos pedidos</h3><a class="btn btn-sm" href="#/admin/productos">Gestionar productos</a></div>
+        <div class="toolbar"><h3>Últimos pedidos</h3><a class="link" href="#/admin/productos">Ver productos →</a></div>
         <div class="table-wrap">
           <table class="data">
             <thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Total</th></tr></thead>

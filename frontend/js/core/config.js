@@ -19,9 +19,9 @@ export const ORDER_STATUSES = ['pendiente', 'pagado', 'enviado', 'entregado', 'c
 
 /** Roles disponibles (espejo de `models.VALID_ROLES`). */
 export const ROLES = [
-  { id: 'admin', label: 'Administrador', icon: '👑', hint: 'Gestiona todo, incluidos los usuarios' },
-  { id: 'seller', label: 'Vendedor', icon: '🏷️', hint: 'Gestiona productos y pedidos' },
-  { id: 'customer', label: 'Comprador', icon: '🛍️', hint: 'Rol por defecto' },
+  { id: 'admin', label: 'Administrador', icon: 'A', hint: 'Acceso completo, incluidos usuarios y parámetros' },
+  { id: 'seller', label: 'Vendedor', icon: 'V', hint: 'Productos y pedidos' },
+  { id: 'customer', label: 'Comprador', icon: 'C', hint: 'Compras y pedidos propios' },
 ];
 
 export const ROLE_LABELS = Object.fromEntries(ROLES.map((r) => [r.id, r.label]));

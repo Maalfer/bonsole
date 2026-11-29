@@ -39,7 +39,7 @@ export async function viewProduct(slug) {
             ${p.compare_at_price > p.price ? `<span class="price-old">${money(p.compare_at_price)}</span><span class="price-off">Ahorras ${money(p.compare_at_price - p.price)}${off ? ` (-${off}%)` : ''}</span>` : ''}
           </div>
           <p class="detail-desc">${esc(p.description)}</p>
-          <p class="stock-pill ${stockClass}">● ${stockText}</p>
+          <p class="stock-pill ${stockClass}">${stockText}</p>
           <ul class="spec-list">
             <li><span>Categoría</span><span>${esc(p.category)}</span></li>
             <li><span>Material</span><span>${esc(p.material || '—')}</span></li>

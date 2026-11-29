@@ -8,11 +8,11 @@ import { ROLES, ROLE_LABELS, ROLE_ICONS } from '../../core/config.js';
 import { toast } from '../../core/toast.js';
 import { adminNav, adminGuard } from './layout.js';
 
-const CHART_COLORS = ['#7b2338', '#c9a227', '#8b6f47', '#4b7a6b', '#6b5b95', '#b56576', '#5d8aa8', '#a8875d'];
+const CHART_COLORS = ['#7a302b', '#a8792f', '#59613f', '#8a6d4b', '#6b5b45', '#9b5e52', '#5d7566', '#a8875d'];
 
 function roleBadge(role, isActive) {
   const cls = !isActive ? 'inactive' : ['admin', 'seller', 'customer'].includes(role) ? role : 'customer';
-  return `<span class="role-badge ${cls}">${ROLE_ICONS[role] || '👤'} ${esc(ROLE_LABELS[role] || role)}</span>${!isActive ? ' <span class="muted small">(inactiva)</span>' : ''}`;
+  return `<span class="role-badge ${cls}">${esc(ROLE_ICONS[role] || '·')} ${esc(ROLE_LABELS[role] || role)}</span>${!isActive ? ' <span class="muted small">(inactiva)</span>' : ''}`;
 }
 
 export async function viewAdminUsers() {

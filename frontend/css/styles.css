@@ -436,10 +436,17 @@ table.data tr:hover td { background: #fdfaf6; }
 .param-value { display: flex; align-items: center; gap: .5rem; }
 .param-value input[type="color"] { width: 46px; height: 38px; padding: 2px; cursor: pointer; }
 .param-value input[data-value] { min-width: 110px; }
-.mfa-qr { background: #fff; border: 1px solid var(--line-strong); display: inline-block; padding: .8rem; margin: .5rem 0; line-height: 0; }
-/* El QR debe mostrarse completo: se escala respetando la relation de aspecto,
-   nunca se recorta a un tamano fijo (las apps TOTP validan la zona silenciosa). */
-.mfa-qr svg { display: block; width: min(100%, 320px); height: auto; max-width: 320px; }
+.mfa-qr { background: #fff; border: 1px solid var(--line-strong); display: block; width: fit-content; max-width: 100%; padding: 1rem; margin: .75rem 0; line-height: 0; }
+/* El QR debe mostrarse completo: se escala respetando la relación de aspecto,
+   nunca se recorta. La zona silenciosa (quiet zone) ya va incluida en el SVG. */
+.mfa-qr svg {
+  display: block;
+  width: min(100%, 264px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
 .code-block { background: #211d1c; color: #f3e9dc; padding: 1rem; border-left: 3px solid var(--gold); overflow-x: auto; font-size: .82rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; }
 

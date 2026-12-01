@@ -245,13 +245,29 @@ def two_factor_setup(
     uri = pyotp.totp.TOTP(secret).provisioning_uri(
         name=user.email, issuer_name="Bonsole"
     )
-    # border=4 cumple la "quiet zone" que exigen las apps de TOTP; svg_inline
-    # incluye viewBox para que el navegador pueda escalarlo sin recortarlo.
+    # border=4 cumple la "quiet zone" que exigen las apps de TOTP.
+    scale, border = 8, 4
     qr = segno.make(uri, error="m")
+    qr_svg = qr.svg_inline(scale=scale, border=border)
+    modules = qr.symbol_size()[0] + 2 * border
+    size = modules * scale
+    # segno declara width/height sin incluir el borde, así que el contenido
+    # se desborda. Forzamos dimensiones reales + viewBox para que escale bien.
+    qr_svg = qr_svg.replace(
+        f'width="{qr.symbol_size()[0] * scale}"', f'width="{size}"', 1
+    ).replace(
+        f'height="{qr.symbol_size()[0] * scale}"', f'height="{size}"', 1
+    )
+    if "viewBox=" not in qr_svg:
+        qr_svg = qr_svg.replace(
+            "<svg ", f'<svg viewBox="0 0 {size} {size}" ', 1
+        )
+    # Renderizado nítido: evita antialiasing que rompe el escaneo.
+    qr_svg = qr_svg.replace("<svg ", '<svg shape-rendering="crispEdges" ', 1)
     return MfaSetupOut(
         secret=secret,
         uri=uri,
-        qr_svg=qr.svg_inline(scale=8, border=4),
+        qr_svg=qr_svg,
         message="Escanea el QR con Google Authenticator u otra app TOTP y guarda el secreto.",
     )
 
